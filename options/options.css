@@ -1,0 +1,498 @@
+/* TabVault - Options Page Styles */
+
+/* ==================== 基础样式 ==================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: #f5f7fa;
+  color: #2d3748;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+#app {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* ==================== Header ==================== */
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.header h1 {
+  font-size: 28px;
+  color: #667eea;
+  font-weight: 600;
+}
+
+/* ==================== Settings Container ==================== */
+.settings-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ==================== Settings Section ==================== */
+.settings-section {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.settings-section h2 {
+  font-size: 18px;
+  color: #2d3748;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+/* ==================== Setting Item ==================== */
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  border-radius: 12px;
+  background: #f7fafc;
+  margin-bottom: 12px;
+}
+
+.setting-item:last-child {
+  margin-bottom: 0;
+}
+
+.setting-item.danger {
+  background: #fee2e2;
+}
+
+.setting-label {
+  flex: 1;
+}
+
+.setting-label span:first-child {
+  font-size: 15px;
+  font-weight: 500;
+  color: #2d3748;
+  display: block;
+}
+
+.setting-desc {
+  font-size: 13px;
+  color: #718096;
+  margin-top: 4px;
+}
+
+.setting-control {
+  flex-shrink: 0;
+}
+
+/* ==================== Toggle ==================== */
+.toggle {
+  display: inline-block;
+  position: relative;
+  width: 52px;
+  height: 28px;
+}
+
+.toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #cbd5e0;
+  transition: 0.3s;
+  border-radius: 14px;
+}
+
+.toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.3s;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.toggle input:checked + .toggle-slider {
+  background-color: #667eea;
+}
+
+.toggle input:checked + .toggle-slider:before {
+  transform: translateX(24px);
+}
+
+/* ==================== Select ==================== */
+.select-field {
+  padding: 10px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: white;
+  font-size: 14px;
+  color: #2d3748;
+  cursor: pointer;
+  min-width: 120px;
+}
+
+.select-field:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* ==================== Action Button ==================== */
+.action-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.action-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.action-btn.danger {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+.action-btn.danger:hover {
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+/* ==================== Setting Info ==================== */
+.setting-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #edf2f7;
+  border-radius: 8px;
+  margin-top: 16px;
+}
+
+.info-label {
+  font-size: 13px;
+  color: #718096;
+}
+
+.info-value {
+  font-size: 13px;
+  color: #2d3748;
+  font-weight: 500;
+}
+
+/* ==================== Sync Status ==================== */
+.sync-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.sync-icon {
+  width: 18px;
+  height: 18px;
+  animation: rotate 2s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ==================== Sync Tip ==================== */
+.sync-tip,
+.ai-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  margin-top: 16px;
+}
+
+.sync-tip svg,
+.ai-tip svg {
+  width: 20px;
+  height: 20px;
+}
+
+.sync-tip p,
+.ai-tip p {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.sync-tip {
+  background: #dbeafe;
+}
+
+.sync-tip svg {
+  color: #3b82f6;
+}
+
+.sync-tip p {
+  color: #1e40af;
+}
+
+.ai-tip {
+  background: #f0e7ff;
+}
+
+.ai-tip svg {
+  color: #7c3aed;
+}
+
+.ai-tip p {
+  color: #5b21b6;
+}
+
+/* ==================== Shortcuts ==================== */
+.shortcuts-info {
+  display: flex;
+  gap: 12px;
+}
+
+.shortcut-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #f7fafc;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.shortcut-label {
+  font-size: 14px;
+  color: #718096;
+}
+
+.shortcut-key {
+  padding: 6px 12px;
+  background: #2d3748;
+  color: white;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: monospace;
+}
+
+.shortcut-tip {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.shortcut-tip p {
+  font-size: 13px;
+  color: #718096;
+  margin-bottom: 8px;
+}
+
+.link-btn {
+  padding: 8px 16px;
+  border: none;
+  background: transparent;
+  color: #667eea;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.link-btn:hover {
+  color: #764ba2;
+}
+
+/* ==================== Toast ==================== */
+.toast {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  padding: 14px 24px;
+  background: #2d3748;
+  color: white;
+  border-radius: 12px;
+  font-size: 15px;
+  z-index: 1000;
+  transition: transform 0.3s ease;
+  opacity: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+.toast.success {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.toast.error {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+/* ==================== Text Field ==================== */
+.text-control {
+  flex: 1;
+  max-width: 300px;
+  margin-left: 16px;
+}
+
+.text-field {
+  width: 100%;
+  padding: 10px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: white;
+  font-size: 14px;
+  color: #2d3748;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.text-field:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.text-field::placeholder {
+  color: #a0aec0;
+}
+
+/* ==================== Setting Item with Text Field ==================== */
+.setting-item.text-field-item {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+  .setting-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .text-control {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+  }
+}
+
+/* ==================== Test Button ==================== */
+.test-btn {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.test-btn:hover {
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.test-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.test-btn.loading {
+  position: relative;
+}
+
+.test-btn.loading::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ==================== Test Result ==================== */
+.test-result {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.test-result.success {
+  background: #d1fae5;
+  color: #065f46;
+  border: 1px solid #10b981;
+}
+
+.test-result.error {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #ef4444;
+}
+
+.test-result.info {
+  background: #dbeafe;
+  color: #1e40af;
+  border: 1px solid #3b82f6;
+}
+
+.test-result-title {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.test-result-detail {
+  font-size: 13px;
+  margin-top: 8px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 6px;
+}
+
+.test-result-name {
+  font-weight: 500;
+  color: inherit;
+}

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TabVault - 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <h1>TabVault 设置</h1>
+    </header>
+
+    <main class="settings-container">
+      <!-- 自动保存设置 -->
+      <section class="settings-section">
+        <h2>自动保存</h2>
+        
+        <div class="setting-item">
+          <div class="setting-label">
+            <span>启用自动保存</span>
+            <span class="setting-desc">每隔一定时间自动保存当前打开的标签页</span>
+          </div>
+          <div class="setting-control">
+            <label class="toggle">
+              <input type="checkbox" id="autoSaveEnabled" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-label">
+            <span>保存间隔</span>
+            <span class="setting-desc">自动保存的时间间隔（分钟）</span>
+          </div>
+          <div class="setting-control">
+            <select id="autoSaveInterval" class="select-field">
+              <option value="15">15 分钟</option>
+              <option value="30" selected>30 分钟</option>
+              <option value="60">1 小时</option>
+              <option value="120">2 小时</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-label">
+            <span>最大保存数量</span>
+            <span class="setting-desc">最多保留的自动保存会话数</span>
+          </div>
+          <div class="setting-control">
+            <select id="maxAutoSaves" class="select-field">
+              <option value="5">5 个</option>
+              <option value="10" selected>10 个</option>
+              <option value="20">20 个</option>
+              <option value="50">50 个</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="setting-info">
+          <span class="info-label">上次自动保存：</span>
+          <span id="lastAutoSaveTime" class="info-value">-</span>
+        </div>
+      </section>
+
+      <!-- AI 设置 -->
+      <section class="settings-section">
+        <h2>AI 设置</h2>
+
+        <div class="setting-item">
+          <div class="setting-label">
+            <span>API Base URL</span>
+            <span class="setting-desc">LLM API 的基础 URL（支持 OpenAI 协议）</span>
+          </div>
+          <div class="setting-control text-control">
+            <input type="text" id="llmBaseUrl" class="text-field"
+                   placeholder="https://api.openai.com/v1">
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-label">
+            <span>API Key</span>
+            <span class="setting-desc">用于认证的 API Key</span>
+          </div>
+          <div class="setting-control text-control">
+            <input type="password" id="llmApiKey" class="text-field"
+                   placeholder="sk-...">
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-label">
+            <span>模型名称</span>
+            <span class="setting-desc">使用的模型（如 gpt-4o-mini、deepseek-chat）</span>
+          </div>
+          <div class="setting-control text-control">
+            <input type="text" id="llmModel" class="text-field"
+                   value="gpt-4o-mini" placeholder="gpt-4o-mini">
+          </div>
+        </div>
+
+        <div class="ai-tip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 16v-4M12 8h.01"/>
+          </svg>
+          <p>配置后，保存会话时将自动调用 AI 生成会话名称。未配置时使用默认命名格式。</p>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-label">
+            <span>测试 AI 配置</span>
+            <span class="setting-desc">验证 API 配置是否正确，测试生成会话名称</span>
+          </div>
+          <div class="setting-control">
+            <button id="testLLMBtn" class="action-btn test-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 12l2 2 4-4"/>
+                <circle cx="12" cy="12" r="10"/>
+              </svg>
+              测试
+            </button>
+          </div>
+        </div>
+
+        <div id="llmTestResult" class="test-result" style="display: none;"></div>
+      </section>
+
+      <!-- 存储信息 -->
+      <section class="settings-section">
+        <h2>本地存储</h2>
+
+        <div class="setting-item">
+          <div class="setting-label">
+            <span>存储方式</span>
+            <span class="setting-desc">数据保存在本机，不跨设备同步</span>
+          </div>
+          <div class="setting-control">
+            <span id="syncStatus" class="sync-status">
+              <svg class="sync-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="2"/>
+                <path d="M12 8v8M8 12h8"/>
+              </svg>
+              <span>本地存储（无上限）</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="setting-info">
+          <span class="info-label">数据大小：</span>
+          <span id="syncDataSize" class="info-value">-</span>
+        </div>
+
+        <div class="sync-tip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 16v-4M12 8h.01"/>
+          </svg>
+          <p>数据仅保存在本机浏览器中，不会同步到其他设备。单 key 限制 10MB，总存储无上限。如需跨设备使用，请使用导出/导入功能。</p>
+        </div>
+      </section>
+
+      <!-- 恢复设置 -->
+      <section class="settings-section">
+        <h2>恢复行为</h2>
+        
+        <div class="setting-item">
+          <div class="setting-label">
+            <span>默认恢复方式</span>
+            <span class="setting-desc">点击恢复按钮时的默认行为</span>
+          </div>
+          <div class="setting-control">
+            <select id="restoreMode" class="select-field">
+              <option value="newWindow" selected>在新窗口打开</option>
+              <option value="currentWindow">在当前窗口追加</option>
+              <option value="ask">每次询问</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- 数据管理 -->
+      <section class="settings-section">
+        <h2>数据管理</h2>
+        
+        <div class="setting-item">
+          <div class="setting-label">
+            <span>导出会话数据</span>
+            <span class="setting-desc">导出所有会话数据为 JSON 文件</span>
+          </div>
+          <div class="setting-control">
+            <button id="exportBtn" class="action-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              导出
+            </button>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-label">
+            <span>导入会话数据</span>
+            <span class="setting-desc">从 JSON 文件导入会话数据</span>
+          </div>
+          <div class="setting-control">
+            <input type="file" id="importFile" accept=".json" style="display: none;">
+            <button id="importBtn" class="action-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              导入
+            </button>
+          </div>
+        </div>
+
+        <div class="setting-item danger">
+          <div class="setting-label">
+            <span>清除所有数据</span>
+            <span class="setting-desc">删除所有保存的会话（不可恢复）</span>
+          </div>
+          <div class="setting-control">
+            <button id="clearAllBtn" class="action-btn danger">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                <line x1="10" y1="11" x2="10" y2="17"/>
+                <line x1="14" y1="11" x2="14" y2="17"/>
+              </svg>
+              清除
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 快捷键 -->
+      <section class="settings-section">
+        <h2>快捷键</h2>
+        
+        <div class="shortcuts-info">
+          <div class="shortcut-item">
+            <span class="shortcut-label">快速保存</span>
+            <span class="shortcut-key">Ctrl + Shift + S</span>
+          </div>
+          <div class="shortcut-item">
+            <span class="shortcut-label">快速恢复</span>
+            <span class="shortcut-key">Ctrl + Shift + R</span>
+          </div>
+        </div>
+
+        <div class="shortcut-tip">
+          <p>快捷键可在 Chrome 扩展管理页面自定义</p>
+          <button id="openShortcutsBtn" class="link-btn">打开扩展管理页面</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="options.js" type="module"></script>
+</body>
+</html>

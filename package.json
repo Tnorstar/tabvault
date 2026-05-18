@@ -1,0 +1,26 @@
+{
+  "name": "tabvault",
+  "version": "1.0.0",
+  "description": "智能标签页会话管理器，支持 AI 自动命名、本地无限存储",
+  "author": "BoRain Studio - RD-001",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/borain-studio/tabvault"
+  },
+  "keywords": [
+    "chrome-extension",
+    "tab-manager",
+    "session-manager",
+    "ai-naming",
+    "productivity"
+  ],
+  "scripts": {
+    "build": "node scripts/build.js",
+    "pack": "node scripts/pack.js",
+    "clean": "rm -rf dist/*.crx dist/*.pem"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.5"
+  }
+}
